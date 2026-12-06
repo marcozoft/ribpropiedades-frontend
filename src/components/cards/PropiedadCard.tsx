@@ -7,7 +7,7 @@ import {
   TituloDeVenta,
 } from "./cards-components";
 import Link from "next/link";
-import { generateHrefPropiedad, generateSrcImage } from "@/src/utils";
+import { formatMoneda, generateHrefPropiedad, generateSrcImage } from "@/src/utils";
 
 type Props = {
   propiedad: PropiedadBasico;
@@ -24,6 +24,7 @@ export const PropiedadCard = ({ propiedad, className, emprendimientoNombre }: Pr
     imagen_principal,
     inmueble,
     operacion,
+    moneda,
     precio_publico,
     precio,
     sup_total,
@@ -74,7 +75,7 @@ export const PropiedadCard = ({ propiedad, className, emprendimientoNombre }: Pr
               precio={precio}
               precio_condicion={precio_publico}
               sinEspecificar="Consultar precio"
-              moneda="U$D"
+              moneda={formatMoneda(moneda)}
             />
           </div>
           <div className="mt-2">

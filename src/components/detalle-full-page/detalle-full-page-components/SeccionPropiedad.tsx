@@ -8,7 +8,7 @@ import {
 } from "@/src/components";
 import { camposPorTipoInmueble, descripcionCamposPropiedad } from "@/src/constants/fichas-propiedad-constants";
 import { WHATSAPP_PROMPT_PROPIEDAD } from "@/src/constants/share-social-constants";
-import { removeAccents } from "@/src/utils";
+import { formatMoneda, removeAccents } from "@/src/utils";
 import { CarouselPlanos } from '../../carousel-planos/CarouselPlanos';
 
 
@@ -26,6 +26,7 @@ export const SeccionPropiedad = async ({
     mapa_latitud,
     mapa_longitud,
     operacion,
+    moneda,
     precio_publico,
     precio,
     sup_balcon,
@@ -79,7 +80,7 @@ export const SeccionPropiedad = async ({
         <IndicadorPrecio
           precio={precio}
           precio_condicion={precio_publico}
-          moneda="U$D"
+          moneda={formatMoneda(moneda)}
           sinEspecificar="Consultar precio"
         />
       </div>

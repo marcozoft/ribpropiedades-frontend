@@ -1,7 +1,7 @@
 import { PropiedadBasico } from '@/src/interfaces'
 import Image from 'next/image'
 import Link from 'next/link';
-import { generateHrefPropiedad, generateSrcImage } from '@/src/utils';
+import { formatMoneda, generateHrefPropiedad, generateSrcImage } from '@/src/utils';
 import { primaryFont } from '@/src/config/fonts';
 
 type Props = {
@@ -18,6 +18,7 @@ export const PropiedadPopup = ({ propiedad }: Props) => {
       titulo_venta,
       precio,
       precio_publico,
+      moneda,
       dormitorios,
       sup_total,
    } = propiedad;
@@ -55,7 +56,7 @@ export const PropiedadPopup = ({ propiedad }: Props) => {
                   <div className="flex items-baseline gap-1">
                      <span className="text-lg font-semibold text-gray-900">
                         {
-                           precio_publico == 1 ?  `U$D ${precio.toLocaleString("es-AR")}` : `Consultar precio` 
+                           precio_publico == 1 ?  `${formatMoneda(moneda)} ${precio.toLocaleString("es-AR")}` : `Consultar precio` 
                         }
                      </span>
                   </div>

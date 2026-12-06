@@ -1,6 +1,7 @@
 export { generateSrcImage, getYouTubeId, isYouTubeVideoUrl } from './media-src';
 export { generateHrefPropiedad, generateHrefEmprendimiento, extractIdFromSlug, removeAccents } from './generate-slug';
 export { filterSearchParams } from './form-utils';
+export { formatMoneda } from './moneda-utils';
 
 // Shadcn components
 export { cn } from './utils';
